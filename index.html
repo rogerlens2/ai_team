@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-TEAM · Segmented Office Network</title>
+<style>
+:root{--bg:#fff;--pa:#f6f8fa;--tx:#1f2328;--mu:#656d76;--ln:#d0d7de;--ac:#0969da;--b:#0969da;--s:#9a6700;--i:#1a7f37;--sel:#fd8c73;--code:#f6f8fa;--ct:#1f2328;--btn:#1f883d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--pa:#161b22;--tx:#e6edf3;--mu:#7d8590;--ln:#30363d;--ac:#4493f8;--b:#4493f8;--s:#d29922;--i:#3fb950;--code:#161b22;--ct:#e6edf3;--btn:#238636;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1117;--pa:#161b22;--tx:#e6edf3;--mu:#7d8590;--ln:#30363d;--ac:#4493f8;--b:#4493f8;--s:#d29922;--i:#3fb950;--code:#161b22;--ct:#e6edf3;--btn:#238636;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+header{padding:14px 20px;display:flex;align-items:baseline;gap:12px;background:var(--pa);border-bottom:1px solid var(--ln)}
+header b{font-size:16px}header span{font-size:14px;color:var(--mu)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 12px;background:var(--pa);border-bottom:1px solid var(--ln);font-size:14px}
+nav a{white-space:nowrap;color:var(--tx);text-decoration:none;padding:10px 12px;border-bottom:2px solid transparent}
+nav a:hover{background:var(--ln);border-radius:6px 6px 0 0}nav a.on{font-weight:600;border-color:var(--sel)}
+main{flex:1;overflow-y:auto;padding:26px 20px 30px}
+.slide{display:none;max-width:860px;margin:0 auto}.slide.on{display:block}
+h1{font-size:clamp(28px,5vw,36px);line-height:1.25;margin:0 0 16px;font-weight:600;padding-bottom:.3em;border-bottom:1px solid var(--ln)}
+h2{font-size:clamp(22px,4vw,28px);margin:0 0 8px;font-weight:600;padding-bottom:.3em;border-bottom:1px solid var(--ln)}
+h3{font-size:18px;margin:20px 0 4px;font-weight:600}
+p{margin:8px 0}.sub{color:var(--mu);margin:0 0 16px}.lead{font-size:18px}
+.by{font-size:12px;font-weight:600;color:var(--mu);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.two{display:grid;gap:8px 32px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 13px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-weight:600;background:var(--pa)}tr:last-child td{border-bottom:0}
+tr.tot td{font-weight:600;background:var(--pa)}
+.b{color:var(--b);font-weight:600}.s{color:var(--s);font-weight:600}.i{color:var(--i);font-weight:600}
+pre{background:var(--code);color:var(--ct);padding:16px;border-radius:6px;border:1px solid var(--ln);overflow-x:auto;font-size:13px;line-height:1.45;margin:10px 0}
+code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-size:.88em}
+p code,li code,td code{background:var(--pa);padding:.2em .4em;border-radius:6px}
+.note{border-left:4px solid var(--ac);padding:2px 16px;margin:16px 0;color:var(--mu);font-size:15px}
+ol{padding-left:24px}li{margin:6px 0}
+svg{width:100%;height:auto;background:var(--bg);border:1px solid var(--ln);border-radius:6px}
+svg text{fill:var(--tx);font:13px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}svg .k{stroke:var(--mu);stroke-width:2;stroke-linecap:round;fill:none}
+details{border:1px solid var(--ln);border-radius:6px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;padding:10px 14px;font-weight:600;background:var(--pa);border-radius:6px}
+details[open] summary{border-bottom:1px solid var(--ln);border-radius:6px 6px 0 0}details p{padding:0 14px;margin:10px 0}
+form{display:grid;gap:10px;margin:12px 0}
+label{font-size:14px;font-weight:600}
+input,textarea,select{width:100%;font:inherit;font-size:14px;padding:5px 12px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:6px}
+textarea{padding:8px 12px}input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);outline-offset:-1px}
+button{font:inherit;font-size:14px;font-weight:500;padding:5px 16px;background:var(--pa);color:var(--tx);border:1px solid var(--ln);border-radius:6px;cursor:pointer}
+button.p{background:var(--btn);border-color:transparent;color:#fff}button:disabled{opacity:.5;cursor:default}
+#qs{margin-top:8px}.q{padding:12px 0;border-top:1px solid var(--ln)}.q b{display:block}.q small{color:var(--mu);font-size:12px}
+footer{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--pa);border-top:1px solid var(--ln)}
+#ct{font-size:13px;color:var(--mu)}
+</style>
+</head>
+<body>
+<header><b>AI-TEAM</b><span>Final project · segmented office network</span></header>
+<nav id="menu"></nav>
+<main>
+
+<section class="slide" id="intro" data-t="Start">
+<div class="by">AI-TEAM presents</div>
+<h1>A small office network that keeps people in their lane</h1>
+<p class="lead">We built a network in Cisco Packet Tracer where Management, Sales and IT each get their own VLAN, one server hands out addresses and names, and only IT can log in to the router over SSH.</p>
+<p>This page is our reference for the presentation. If you want to build your own version later, the topology, addressing, costs and commands are all here.</p>
+<div class="two" style="margin-top:14px">
+<p><b>What’s in it:</b> one 1941 router, one 2960-24TT switch, a DNS/DHCP server, six PCs and a printer.</p>
+<p><b>What it proves:</b> Sales and Management try SSH and get refused, while IT gets in.</p></div>
+</section>
+
+<section class="slide" id="topology" data-t="Topology">
+<h2>The topology</h2><p class="sub">Everything plugs into one switch, and the switch has one cable up to the router.</p>
+<svg viewBox="0 0 700 400" role="img" aria-label="Network topology">
+<defs></defs>
+<g>
+<g class="k"><path d="M350 78 L350 160"/><path d="M405 182 L575 178"/><path d="M322 172 L120 128"/><path d="M322 184 L120 232"/>
+<path d="M335 202 L170 322"/><path d="M342 204 L270 322"/><path d="M352 206 L352 322"/><path d="M362 204 L450 322"/><path d="M372 198 L575 322"/></g>
+<g class="k" style="stroke:var(--tx);stroke-width:2">
+<rect x="300" y="26" width="100" height="52" rx="6"/><rect x="298" y="160" width="108" height="44" rx="4"/><rect x="575" y="152" width="105" height="56" rx="4"/></g>
+<g class="k" style="stroke-width:2.8"><rect x="30" y="108" width="90" height="38" rx="5" style="stroke:var(--b)"/><rect x="30" y="212" width="90" height="38" rx="5" style="stroke:var(--b)"/>
+<rect x="100" y="322" width="90" height="38" rx="5" style="stroke:var(--s)"/><rect x="215" y="322" width="90" height="38" rx="5" style="stroke:var(--s)"/>
+<rect x="320" y="322" width="64" height="38" rx="5" style="stroke-dasharray:5 4"/>
+<rect x="420" y="322" width="90" height="38" rx="5" style="stroke:var(--i)"/><rect x="545" y="322" width="90" height="38" rx="5" style="stroke:var(--i)"/></g>
+</g>
+<text x="350" y="57" text-anchor="middle">Router1 · 1941</text><text x="352" y="187" text-anchor="middle">Switch4 · 2960</text>
+<text x="627" y="176" text-anchor="middle">DNS/DHCP</text><text x="627" y="195" text-anchor="middle">.10.5</text>
+<text x="75" y="132" text-anchor="middle">Mgmt-PC1</text><text x="75" y="236" text-anchor="middle">Mgmt-PC2</text>
+<text x="145" y="346" text-anchor="middle">Sales-PC1</text><text x="260" y="346" text-anchor="middle">Sales-PC2</text>
+<text x="352" y="346" text-anchor="middle">Printer</text>
+<text x="465" y="346" text-anchor="middle">IT-PC1</text><text x="590" y="346" text-anchor="middle">IT-PC2</text>
+<text x="360" y="124">trunk</text>
+<text x="30" y="92" style="fill:var(--b)">Management</text><text x="130" y="392" style="fill:var(--s)">Sales</text><text x="500" y="392" style="fill:var(--i)">IT</text>
+</svg>
+<p class="sub" style="margin-top:8px">Drawn from our Packet Tracer layout. The printer is dashed because its VLAN depends on its switch port.</p>
+</section>
+
+<section class="slide" id="addressing" data-t="Addressing">
+<h2>VLANs and IP plan</h2><p class="sub">Each VLAN has its own subnet, and the router is the gateway for all three.</p>
+<div class="tw"><table><tr><th>VLAN</th><th>Group</th><th>Subnet</th><th>Gateway</th><th>Devices</th></tr>
+<tr><td>10</td><td class="b">Management</td><td>192.168.10.0/24</td><td>192.168.10.1</td><td>Mgmt-PC1, Mgmt-PC2, server (.5)</td></tr>
+<tr><td>20</td><td class="s">Sales</td><td>192.168.20.0/24</td><td>192.168.20.1</td><td>Sales-PC1, Sales-PC2</td></tr>
+<tr><td>30</td><td class="i">IT</td><td>192.168.30.0/24</td><td>192.168.30.1</td><td>IT-PC1, IT-PC2</td></tr></table></div>
+<div class="note">Team check: the server’s 192.168.10.1 gateway and 192.168.10.5 DNS come from our Packet Tracer screenshot. The VLAN numbers and the Sales and IT subnets are placeholders until we confirm them in the config.</div>
+<h3>Why split it up?</h3><p>If one group’s machines have a problem, it stays in that group. VLANs also let us write simple rules like “only IT may manage the router.”</p>
+</section>
+
+<section class="slide" id="realworld" data-t="Real world">
+<h2>In the real world</h2><p class="sub">A dentist’s office, a small agency or a school lab would build something very close to this.</p>
+<h3>Why companies do it</h3><p>Front-desk or sales staff don’t need to reach the systems IT runs, and only admins should change network gear. VLANs and an access list do that for very little money.</p>
+<h3>The gear</h3><p>The 1941 and 2960 are older Cisco models that are cheap and common on the used market. Newer equivalents are the ISR 1100 routers and Catalyst 1000 switches, and many small offices use Meraki or Ubiquiti instead.</p>
+<h3>SSH instead of Telnet</h3><p>Telnet sends passwords as plain text. SSH encrypts the session, and the access list decides who can even attempt a login.</p>
+<h3>What this design lacks</h3><p>One router and one switch means a single point of failure. There’s no firewall, Wi-Fi or internet link here. A real office would add all three.</p>
+</section>
+
+<section class="slide" id="cost" data-t="Build cost">
+<h2>What it would cost to build</h2><p class="sub">Rough one-time estimates in USD. Real prices depend on the seller, so treat these as ballparks.</p>
+<div class="tw"><table><tr><th>Item</th><th>Qty</th><th>Estimate</th></tr>
+<tr><td>Cisco 1941 router, refurbished</td><td>1</td><td>$150 – $400</td></tr>
+<tr><td>Cisco 2960-24TT switch, refurbished</td><td>1</td><td>$50 – $150</td></tr>
+<tr><td>DNS/DHCP server (small tower or mini PC)</td><td>1</td><td>$400 – $900</td></tr>
+<tr><td>Desktop PCs</td><td>6</td><td>$3,000 – $4,800</td></tr>
+<tr><td>Network printer</td><td>1</td><td>$150 – $400</td></tr>
+<tr><td>Cat6 cables and patch cords</td><td>~12</td><td>$60 – $150</td></tr>
+<tr class="tot"><td>Everything new</td><td></td><td>≈ $3,800 – $6,800</td></tr>
+<tr class="tot"><td>Network gear only</td><td></td><td>≈ $260 – $700</td></tr></table></div>
+<div class="note">An office that already owns its PCs and printer only pays the last line. The server could also run as a free virtual machine.</div>
+</section>
+
+<section class="slide" id="maintenance" data-t="Upkeep">
+<h2>What it costs to keep running</h2><p class="sub">Mostly it’s someone’s time.</p>
+<div class="tw"><table><tr><th>Item</th><th>Estimate per year</th></tr>
+<tr><td>Admin time, 2–4 hours a month at $30–60/hour</td><td>$720 – $2,880</td></tr>
+<tr><td>Optional support or warranty contract</td><td>$0 – $400</td></tr>
+<tr><td>Spare parts and replacement cables</td><td>$200 – $400</td></tr>
+<tr class="tot"><td>Total</td><td>≈ $900 – $3,700</td></tr></table></div>
+<h3>A simple routine</h3>
+<p><b>Monthly:</b> check logs, install firmware updates, make sure DHCP leases look healthy.<br><b>Quarterly:</b> back up the configs, change admin passwords, review the access list.<br><b>Every 5–7 years:</b> replace aging hardware before support ends.</p>
+</section>
+
+<section class="slide" id="ssh" data-t="SSH & ACL">
+<h2>SSH for IT only</h2><p class="sub">An access list on the router’s remote-login lines lets in the IT subnet and nobody else.</p>
+<pre><code>hostname Router1
+ip domain-name project.local
+crypto key generate rsa modulus 2048
+ip ssh version 2
+username admin secret ChangeMe123
+!
+access-list 10 permit 192.168.30.0 0.0.0.255
+!
+line vty 0 4
+ access-class 10 in
+ login local
+ transport input ssh</code></pre>
+<p><b>Why it works:</b> every list ends with an invisible “deny all,” so Sales and Management get dropped.</p>
+<p><b>Test it:</b> from an IT PC run <code>ssh -l admin 192.168.30.1</code> and it should work. From Sales or Management it should be refused.</p>
+<div class="note">This is the standard recipe, so compare it with our running config. We swap in the real username and password, and never show real ones on screen.</div>
+</section>
+
+<section class="slide" id="rebuild" data-t="Build your own">
+<h2>Build your own</h2><p class="sub">Follow along in Packet Tracer. Port names may differ on your devices.</p>
+<ol><li>Place the router, switch, server, six PCs and a printer, and cable them all to the switch.</li>
+<li>Create the VLANs on the switch and assign each access port.</li>
+<li>Make the switch port that faces the router a trunk.</li>
+<li>Give the router one sub-interface per VLAN.</li>
+<li>Set the server’s static IP, then add a DHCP pool per VLAN and the DNS records.</li>
+<li>Set the PCs to DHCP and confirm they get addresses.</li>
+<li>Add SSH and the access list from the last slide and test.</li></ol>
+<pre><code>! Switch
+vlan 10
+ name Management
+vlan 20
+ name Sales
+vlan 30
+ name IT
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+interface gi0/1
+ switchport mode trunk
+
+! Router
+interface g0/0
+ no shutdown
+interface g0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+interface g0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+ ip helper-address 192.168.10.5
+interface g0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+ ip helper-address 192.168.10.5</code></pre>
+<div class="note">The helper-address lines let Sales and IT reach the DHCP server, which sits in the Management VLAN. On the server, each pool’s gateway is that VLAN’s router address and DNS is 192.168.10.5.</div>
+</section>
+
+<section class="slide" id="qa" data-t="Q&A">
+<h2>Questions for AI-TEAM</h2><p class="sub">Tap a question to see our answer. If yours isn’t here, send it at the bottom.</p>
+<details><summary>What is a VLAN, and why use one?</summary><p>A VLAN splits one physical switch into separate virtual networks. Management, Sales and IT can’t see each other’s traffic unless the router allows it, so a problem or breach in one group stays contained.</p></details>
+<details><summary>Why does the router have sub-interfaces?</summary><p>There’s one cable between the switch and the router. Sub-interfaces let that single trunk carry all three VLANs, with one gateway address per VLAN. This setup is often called router-on-a-stick.</p></details>
+<details><summary>How does the router allow SSH only from IT?</summary><p>An access list permits only the IT subnet and is applied to the router’s remote-login (VTY) lines. Everything else hits the implicit “deny all,” so Sales and Management are refused.</p></details>
+<details><summary>Why SSH instead of Telnet?</summary><p>Telnet sends usernames and passwords as plain text that anyone on the network could read. SSH encrypts the whole session.</p></details>
+<details><summary>What’s the difference between DHCP and DNS here?</summary><p>DHCP hands each PC an IP address, gateway and DNS address automatically. DNS turns names into IP addresses. Our one server does both, and the router forwards DHCP requests from the other VLANs to it with <code>ip helper-address</code>.</p></details>
+<details><summary>Can Sales PCs reach IT PCs?</summary><p>Traffic between VLANs goes through the router, so it’s allowed unless an access list blocks it. Our SSH list only protects logins to the router. Extra lists could block more, and that’s one of our next ideas.</p></details>
+<details><summary>What happens if the switch or router fails?</summary><p>The network goes down, because both are single points of failure. A real office would add a second switch, a backup link and often a second router.</p></details>
+<details><summary>How much would this cost in real life?</summary><p>Roughly $260–$700 for the router, switch and cables when bought refurbished, or about $3,800–$6,800 if you also buy the server, six PCs and a printer. Upkeep is about $900–$3,700 a year, mostly admin time. See the cost slides for the breakdown.</p></details>
+<details><summary>What would you add next?</summary><p>A web server that only Sales can reach, port security on the switch ports, and a second switch for backup.</p></details>
+<h3>Didn’t find yours? Ask us</h3>
+<form id="f">
+<div><label for="n">Your name</label><input id="n" maxlength="60" autocomplete="name"></div>
+<div><label for="s">Subject</label><select id="s"><option>VLANs</option><option>Switch</option><option>Router</option><option>DHCP &amp; DNS</option><option>SSH &amp; ACLs</option><option>Costs</option><option>Other</option></select></div>
+<div><label for="q">Your question</label><textarea id="q" rows="4" maxlength="500"></textarea></div>
+<div><button class="p" id="go" type="submit">Send question</button> <span id="st" style="font-size:13px;color:var(--mu)"></span></div>
+</form>
+<h3>Asked so far</h3><div id="qs"><p class="sub">No questions yet.</p></div>
+</section>
+
+</main>
+<footer><button id="pv">← Back</button><span id="ct"></span><button id="nx" class="p">Next →</button></footer>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.slide')),M=document.getElementById('menu'),i=0;
+S.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.t;M.appendChild(a)});
+function show(n,u){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===i)});
+[].forEach.call(M.children,function(a,k){a.classList.toggle('on',k===i);if(k===i&&a.scrollIntoView)a.scrollIntoView({inline:'center',block:'nearest'})});
+document.getElementById('ct').textContent=(i+1)+' / '+S.length;
+document.getElementById('pv').disabled=i===0;document.getElementById('nx').disabled=i===S.length-1;
+document.querySelector('main').scrollTop=0;
+if(u!==false){try{history.replaceState(null,'','#'+S[i].id)}catch(e){}}}
+function fromHash(){var id=location.hash.slice(1),k=S.findIndex(function(s){return s.id===id});show(k<0?0:k,false)}
+document.getElementById('pv').onclick=function(){show(i-1)};
+document.getElementById('nx').onclick=function(){show(i+1)};
+document.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+window.addEventListener('hashchange',fromHash);fromHash();
+})();
+(function(){
+var TEAM_EMAIL="";
+var db=null,uid=null,all={},st=document.getElementById('st'),go=document.getElementById('go'),list=document.getElementById('qs');
+function render(){
+var rows=[];Object.keys(all).forEach(function(k){(all[k]||[]).forEach(function(e){rows.push(e)})});
+rows.sort(function(a,b){return b.t-a.t});list.textContent='';
+if(!rows.length){var p=document.createElement('p');p.className='sub';p.textContent='No questions yet.';list.appendChild(p);return}
+rows.forEach(function(e){var d=document.createElement('div');d.className='q';
+var b=document.createElement('b');b.textContent=e.s||'(no subject)';
+var p=document.createElement('p');p.style.margin='2px 0';p.textContent=e.q;
+var m=document.createElement('small');m.textContent='from '+(e.n||'anonymous')+' · '+new Date(e.t).toLocaleDateString();
+d.appendChild(b);d.appendChild(p);d.appendChild(m);list.appendChild(d)})}
+async function init(){
+try{var c=window.claude;if(!c||!c.use)throw 0;db=await c.use('db');var u=await c.use('user');uid=u?await u.id():null}catch(e){db=null}
+if(db){try{db.collection('questions').onSnapshot(function(s){all={};s.docs.forEach(function(d){var v=d.data();all[d.id]=(v&&v.entries)||[]});render()},function(){})}catch(e){}}
+if(!db||!uid){st.textContent=TEAM_EMAIL?'Sending will open your email app.':'Live posting isn’t available in this view, so please ask us in person.'}}
+document.getElementById('f').addEventListener('submit',async function(ev){
+ev.preventDefault();
+var n=document.getElementById('n').value.trim(),s=document.getElementById('s').value.trim(),q=document.getElementById('q').value.trim();
+if(!q){st.textContent='Please type a question first.';return}
+if(db&&uid){go.disabled=true;
+try{var mine=(all[uid]||[]).concat([{n:n,s:s,q:q,t:Date.now()}]).slice(-10);
+await db.doc('questions/'+uid).set({entries:mine});all[uid]=mine;render();
+document.getElementById('s').selectedIndex=0;document.getElementById('q').value='';st.textContent='Thanks, your question is posted.'}
+catch(e){st.textContent='Couldn’t post it. You may have view-only access.'}
+go.disabled=false;return}
+if(TEAM_EMAIL){location.href='mailto:'+TEAM_EMAIL+'?subject='+encodeURIComponent('Question: '+s)+'&body='+encodeURIComponent(q+'\n\n– '+n);return}
+st.textContent='Live posting isn’t available in this view, so please ask us in person.'});
+init();
+})();
+</script>
+</body>
+</html>
